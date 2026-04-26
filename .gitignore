@@ -1,0 +1,21 @@
+# Dump output (regenerated; can be huge; may contain sensitive data)
+out/
+out-baseline/
+drift.json
+*.SENSITIVE.json
+
+# Demo artifacts
+*.zip
+.azure/
+
+# Editor / OS
+.vs/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Bicep build cache
+*.json.bicep
+.bicep/

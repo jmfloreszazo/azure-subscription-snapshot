@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/jmflores/azure-subscription-snapshot/schemas/edges.schema.json",
+  "title": "azure-subscription-snapshot relationship graph",
+  "description": "Edges written to out/10-graph/edges.json. Each edge is a directed relationship between two resources or principals.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["source", "target", "kind"],
+    "properties": {
+      "source": { "type": "string", "description": "Resource id, principal oid, or stable label." },
+      "target": { "type": "string" },
+      "kind": {
+        "type": "string",
+        "enum": [
+          "contains",
+          "depends-on",
+          "managed-by",
+          "private-endpoint",
+          "subnet-of",
+          "peered-with",
+          "uses-identity",
+          "rbac-assignment",
+          "diagnostic-target",
+          "key-vault-reference"
+        ]
+      },
+      "label": { "type": "string" }
+    }
+  }
+}

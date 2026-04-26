@@ -1,0 +1,90 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-powershell:
+    name: PSScriptAnalyzer
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PSScriptAnalyzer
+        shell: pwsh
+        run: |
+          Install-Module -Name PSScriptAnalyzer -Force -Scope CurrentUser
+      - name: Parse all PowerShell files
+        shell: pwsh
+        run: |
+          $errors = @()
+          Get-ChildItem -Recurse -Include *.ps1, *.psm1 | ForEach-Object {
+            $perr = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$null, [ref]$perr)
+            if ($perr) {
+              foreach ($e in $perr) {
+                $errors += "$($_.FullName):$($e.Extent.StartLineNumber): $($e.Message)"
+              }
+            }
+          }
+          if ($errors) { $errors | ForEach-Object { Write-Error $_ }; exit 1 }
+          Write-Host "All PowerShell files parsed cleanly."
+      - name: Run PSScriptAnalyzer
+        shell: pwsh
+        run: |
+          $results = Invoke-ScriptAnalyzer -Path . -Recurse -Severity @('Error', 'Warning') `
+            -ExcludeRule PSAvoidUsingWriteHost, PSUseShouldProcessForStateChangingFunctions
+          if ($results) {
+            $results | Format-Table -AutoSize
+            $errors = $results | Where-Object Severity -eq 'Error'
+            if ($errors) { exit 1 }
+          }
+          Write-Host "PSScriptAnalyzer clean."
+
+  bicep-build:
+    name: Bicep build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Bicep
+        run: |
+          curl -Lo bicep https://github.com/Azure/bicep/releases/latest/download/bicep-linux-x64
+          chmod +x bicep
+          sudo mv bicep /usr/local/bin/bicep
+          bicep --version
+      - name: Build demo/main.bicep
+        run: bicep build demo/main.bicep --outfile /tmp/main.json
+      - name: Build all modules
+        run: |
+          for f in demo/modules/*.bicep; do
+            echo "==> $f"
+            bicep build "$f" --outfile "/tmp/$(basename "$f" .bicep).json"
+          done
+
+  schemas:
+    name: JSON Schema sanity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate schemas parse as JSON
+        shell: pwsh
+        run: |
+          $bad = @()
+          Get-ChildItem schemas -Filter *.schema.json | ForEach-Object {
+            try { Get-Content $_.FullName -Raw | ConvertFrom-Json -Depth 50 | Out-Null }
+            catch { $bad += "$($_.Name): $($_.Exception.Message)" }
+          }
+          if ($bad) { $bad | ForEach-Object { Write-Error $_ }; exit 1 }
+          Write-Host "All schemas are valid JSON."
+
+  smoke:
+    name: Smoke tests (static)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run static smoke tests
+        shell: pwsh
+        run: ./tests/Smoke-Test.ps1
+

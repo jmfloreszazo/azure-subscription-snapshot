@@ -1,0 +1,30 @@
+name: Bug report
+description: Something doesn't work
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include the failing phase header (e.g. `==== 5  Per-resource detail ====`).
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction
+      description: The exact `Invoke-AzureSnapshot.ps1` command, plus a redacted excerpt of `_errors.log`.
+    validations:
+      required: true
+  - type: input
+    id: pwsh
+    attributes:
+      label: pwsh --version
+    validations:
+      required: true
+  - type: input
+    id: az
+    attributes:
+      label: az version
+    validations:
+      required: true

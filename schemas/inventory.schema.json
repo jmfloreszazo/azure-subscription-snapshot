@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/jmflores/azure-subscription-snapshot/schemas/inventory.schema.json",
+  "title": "azure-subscription-snapshot inventory",
+  "description": "Array written to out/03-inventory/resources.json. One entry per Azure resource visible in scope.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["id", "name", "type", "location"],
+    "properties": {
+      "id":            { "type": "string", "description": "Full Azure resource id." },
+      "name":          { "type": "string" },
+      "type":          { "type": "string", "description": "Provider-qualified type, e.g. Microsoft.Storage/storageAccounts." },
+      "location":      { "type": "string" },
+      "resourceGroup": { "type": "string" },
+      "kind":          { "type": ["string", "null"] },
+      "sku":           { "type": ["object", "null"] },
+      "tags":          { "type": ["object", "null"] },
+      "managedBy":     { "type": ["string", "null"] }
+    }
+  }
+}

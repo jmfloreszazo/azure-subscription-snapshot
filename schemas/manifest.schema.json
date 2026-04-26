@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/jmflores/azure-subscription-snapshot/schemas/manifest.schema.json",
+  "title": "azure-subscription-snapshot manifest",
+  "description": "Top-level manifest written to out/_manifest.json by Invoke-AzureSnapshot.ps1.",
+  "type": "object",
+  "required": ["generatedAtUtc", "tool", "version", "subscriptionId", "subscriptionName", "tenantId", "scope", "includeSensitive", "maxParallel"],
+  "properties": {
+    "generatedAtUtc": { "type": "string", "format": "date-time" },
+    "tool": { "type": "string", "const": "azure-subscription-snapshot" },
+    "version": { "type": "string" },
+    "subscriptionId": { "type": "string", "format": "uuid" },
+    "subscriptionName": { "type": "string" },
+    "tenantId": { "type": "string", "format": "uuid" },
+    "resourceGroup": { "type": ["string", "null"] },
+    "includeSensitive": { "type": "boolean" },
+    "scope": { "type": "string", "enum": ["subscription", "resource-group"] },
+    "maxParallel": { "type": "integer", "minimum": 1 },
+    "counts": {
+      "type": "object",
+      "additionalProperties": { "type": "integer" }
+    }
+  }
+}

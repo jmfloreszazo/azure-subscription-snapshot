@@ -1,0 +1,10 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "location":          { "value": "westeurope" },
+    "resourceGroupName": { "value": "rg-azure-snapshot-demo" },
+    "sqlAdminObjectId":  { "value": "<your-aad-object-id>" },
+    "sqlAdminLogin":     { "value": "<your-upn-or-group-name>" }
+  }
+}
