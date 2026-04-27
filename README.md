@@ -3,7 +3,7 @@
 > Deterministic, exhaustive snapshot of an Azure subscription — JSON, Mermaid
 > diagrams, HTML report, and a Copilot/MCP-ready knowledge base.
 
-[![CI](https://github.com/jmflores/azure-subscription-snapshot/actions/workflows/ci.yml/badge.svg)](https://github.com/jmflores/azure-subscription-snapshot/actions/workflows/ci.yml)
+[![CI](https://github.com/jmfloreszazo/azure-subscription-snapshot/actions/workflows/ci.yml/badge.svg)](https://github.com/jmfloreszazo/azure-subscription-snapshot/actions/workflows/ci.yml)
 [![PowerShell 7+](https://img.shields.io/badge/pwsh-7%2B-5391FE?logo=powershell)](https://learn.microsoft.com/powershell/scripting/install/installing-powershell)
 [![Azure CLI 2.60+](https://img.shields.io/badge/az-2.60%2B-0078D4?logo=microsoftazure)](https://learn.microsoft.com/cli/azure/install-azure-cli)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
